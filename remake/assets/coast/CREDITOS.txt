@@ -1,0 +1,10 @@
+Materiales de la costa adaptados de Poly Haven (CC0 1.0 Universal).
+Mapas convertidos a WebP para el proyecto. ORM reducido a 512 px.
+
+Suelo pedregoso: https://polyhaven.com/a/coast_sand_rocks_02
+Arena: https://polyhaven.com/a/coast_sand_02
+Roca litoral: https://polyhaven.com/a/coast_land_rocks_01
+Estuco: https://polyhaven.com/a/grey_plaster_03
+Mampostería: https://polyhaven.com/a/plaster_stone_wall_02
+
+Licencia de los materiales: https://polyhaven.com/license
