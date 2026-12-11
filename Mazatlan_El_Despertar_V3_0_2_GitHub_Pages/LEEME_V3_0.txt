@@ -1,0 +1,31 @@
+MAZATLÁN: EL DESPERTAR — V3.0.1
+Versión candidata a publicación · Paso 13 de 13
+
+CÓMO JUGAR
+1. Extrae todo el ZIP en una carpeta.
+2. Abre Jugar.html en Chrome o Edge actualizado, con WebGL2 y aceleración gráfica disponibles.
+3. Selecciona Nueva partida y elige a Roberto o Carlos.
+4. Completa el Faro, embarca hacia la Isla del Medio y recoge la Llave de las Profundidades antes de atravesar el portal al Nivel 3.
+5. El menú muestra «Nivel 3 · La ciudad perdida de Mazatlán». Se desbloquea al completar el Nivel 2 con la llave. Inicia desde el portal, no desde un punto intermedio. Los accesos de prueba fueron retirados del menú principal y de Misiones.
+
+NOVEDADES DE V3.0
+- Título de la pestaña actualizado; etiquetas de desarrollo sustituidas por textos de juego.
+- Acceso a la aventura real del Nivel 3 después de completar el segundo nivel con la llave.
+- Se conservan mapas, controles, combate, dificultad, modelos, cinemática aprobada y 28 MP3 oficiales.
+- Los recursos siguen incrustados en Jugar.html; no se requiere descargar bibliotecas externas para el modo tradicional.
+- Los guardados utilizan el almacenamiento del navegador; mover el archivo, cambiar de navegador o borrar los datos puede hacer que el progreso no esté disponible. La V3.0 mantiene las claves de guardado existentes.
+
+VALIDACIÓN REALIZADA
+22 bloques JS comprobados con Node.js; 28 MP3 comprobados con ffprobe y comparados byte por byte con los audios incrustados. Pruebas de lógica en Chromium con renderizador y almacenamiento sustituidos SOLO durante las pruebas (no incluidos en el juego): arranque N1/N2/N3; ambos personajes; transición N1→N2; recogida de llave y portal N2→N3; vistas previas; final, créditos, repetición y retorno al menú; guardado de victoria A/Roberto y B/Carlos en estados de victoria inducidos. Sin excepciones JS en estas pruebas. No son partidas completas ni una validación visual de los combates.
+
+PRUEBA DE ACEPTACIÓN EN TU EQUIPO
+[ ] Abrir Jugar.html y comprobar gráficos, menú y selección de personaje.
+[ ] Jugar los niveles 1 y 2 y verificar transición, llave y portal.
+[ ] Recorrer los caminos A y B, probar combate, muerte y reintentos.
+[ ] Confirmar el doblaje en escenas y el desenlace con ambos protagonistas.
+[ ] Cerrar y volver a abrir el juego desde la misma ruta y navegador; verificar guardados.
+[ ] Comprobar controles y rendimiento en PC y móvil; VR requiere gafas y entorno compatible.
+
+LIMITACIONES: Chromium en el entorno de revisión no expone WebGL2. No se certificaron imágenes, audio audible, FPS, VR ni una partida completa de principio a fin. La aprobación final requiere estas pruebas en el dispositivo de destino.
+
+V3.0.1: eliminación de botones de pruebas; revisión de sintaxis y archivo ZIP. Pendiente prueba visual del menú en PC.

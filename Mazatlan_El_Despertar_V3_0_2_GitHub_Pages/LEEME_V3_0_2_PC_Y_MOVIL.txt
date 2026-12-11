@@ -1,0 +1,9 @@
+MAZATLÁN: EL DESPERTAR — V3.0.2
+Edición para PC y teléfono (navegador)
+
+PC: extrae todo el ZIP y abre Jugar.html en Edge o Chrome con aceleración gráfica. Usa teclado y ratón. F11 permite pantalla completa.
+TELÉFONO: usa Chrome en Android o Safari en iOS compatible con WebGL2. Para una apertura fiable, publica la carpeta descomprimida en un alojamiento web HTTPS y abre la URL de Jugar.html en el navegador. Abrir un HTML desde un visor de archivos no garantiza que funcione. En Android puedes probar el archivo extraído directamente en Chrome si el dispositivo lo permite. No es un APK. Gira el teléfono en horizontal al iniciar la partida.
+NIVEL 3: joystick izquierdo, arrastra el lado derecho para mirar, mantén Correr, pulsa Atacar o Esquivar. El botón Ⅱ permite pausar y regresar al menú. Usa las acciones de interacción cuando aparezcan.
+AJUSTES: calidad automática recomendada. Si el teléfono va lento, selecciona Baja. En PC se conserva el renderizado original. Se requiere WebGL2. El modo VR depende de compatibilidad del dispositivo y navegador.
+PROGRESO: conservadas las claves de almacenamiento anteriores. El progreso del navegador se guarda por origen; abrir otra URL o navegador puede crear una partida independiente. El Nivel 3 sigue desbloqueándose al completar el Nivel 2.
+PRUEBAS: 22 bloques JS validados por sintaxis. Ejecución simulada sin gráficos en escritorio 1280x720 y móvil 844x390: inicio de niveles, teclado, joystick, liberación de movimiento, pausa y menú en vertical comprobados. Falta probar gráficamente y medir FPS en equipos físicos. Las grabaciones originales permanecen intactas. No se modificaron mapas, combate, dificultad ni cinematáticas.

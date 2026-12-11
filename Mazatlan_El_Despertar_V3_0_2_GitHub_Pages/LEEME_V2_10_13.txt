@@ -1,0 +1,15 @@
+MAZATLÁN: EL DESPERTAR — V2.10.13 CINEMÁTICA FINAL Y CRÉDITOS
+
+PASO 12 DE 13 — PROPUESTA PARA APROBACIÓN
+Extrae el ZIP y abre Jugar.html. Los 28 MP3 del doblaje oficial siguen incrustados.
+
+Novedades:
+- Tras la victoria contra el Titán se conserva la caída y el diálogo de victoria.
+- Nuevo epílogo 3D: apertura de la salida ancestral, regreso a la superficie al amanecer y cierre de la aventura.
+- Créditos, volver a ver el final y regreso al menú.
+- Guardado de historia completada por protagonista tras terminar u omitir el epílogo en una partida real.
+- Menú > Nivel 3 · Probar final: permite ver el cierre sin repetir la batalla y sin guardar progreso.
+- No se cambió el combate ni se reemplazaron los audios existentes. El epílogo utiliza música y textos; no agrega doblaje nuevo.
+
+PRUEBAS RECOMENDADAS: elige Roberto y Carlos por separado; prueba la secuencia completa, omitir, volver a ver, menú principal y una victoria real por ambos caminos. Revisa los créditos propuestos.
+VALIDACIÓN: sintaxis JS correcta, lógica de fin/guardado y vista previa comprobada con simulación sin gráficos para ambos protagonistas; 28 audios idénticos al ZIP original. No se pudo ejecutar el juego gráficamente en Chromium debido a la restricción de navegación del entorno. Paso 13 pendiente.

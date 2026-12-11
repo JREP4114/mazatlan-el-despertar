@@ -1,0 +1,11 @@
+MAZATLÁN: EL DESPERTAR — V2.10.12 DOBLAJE OFICIAL
+
+Abre Jugar.html (extrae primero el ZIP). No es necesario importar audios: los 28 MP3 están incrustados en el HTML.
+
+Roberto: Antonio Corral. Carlos: Alex. 14 clips por voz.
+Se conservaron los niveles anteriores, mapas, combate, controles y modelos de V2.10.11.
+Se ajustó únicamente el ritmo de las primeras dos ventanas del portal y la etiqueta del protagonista para evitar acelerar sus voces.
+
+Pruebas: menú > Nivel 3 · Cinemática / Probar rescate / Probar compañero / Probar Titán. Probar ambos protagonistas.
+Validación técnica: 28 MP3 decodificables, 28 archivos distintos, coincidencia exacta de bytes incrustados y sintaxis de scripts válida. Asignación según orden de descarga; no se ha verificado el contenido hablado de cada clip ni ejecución gráfica WebGL.
+Paso 11 integrado, pendiente de aprobación jugando. Paso 12 (cinemática final y créditos) y paso 13 pendientes.
