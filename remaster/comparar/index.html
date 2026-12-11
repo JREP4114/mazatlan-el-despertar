@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparar el remaster del Faro</title>
+<style>
+  :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101720;color:#fff3df}
+  body{margin:0}
+  main{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:clamp(16px,4vw,44px) 0}
+  header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  h1{font-family:Georgia,serif;font-size:clamp(26px,5vw,44px);font-weight:500;margin:0}
+  a{color:#ffd192}
+  .escenas{display:flex;gap:8px;margin:18px 0 12px}
+  button{font:inherit;border:1px solid #596470;border-radius:8px;padding:6px 14px;color:inherit;background:#17222e;cursor:pointer}
+  button[aria-pressed="true"]{background:#ffd192;color:#151c25;border-color:#ffd192}
+  .comparacion{--corte:50%;position:relative;overflow:hidden;border:1px solid #596470;border-radius:12px;aspect-ratio:30/19;background:#1c2631}
+  .comparacion img{display:block;position:absolute;inset:0;width:100%;height:100%}
+  #nueva{clip-path:inset(0 0 0 var(--corte))}
+  .linea{position:absolute;top:0;bottom:0;left:var(--corte);width:2px;background:#fff3df;box-shadow:0 0 6px #151c25}
+  .rotulo{position:absolute;bottom:9px;padding:3px 8px;border-radius:6px;background:#101720e8;font-size:14px}
+  .original{left:9px}
+  .remaster{right:9px}
+  input{accent-color:#ffd192;display:block;width:100%;margin:14px 0;cursor:ew-resize}
+</style>
+<main>
+  <header>
+    <h1>Remaster del Faro</h1>
+    <a href="../">Probar el remaster</a>
+  </header>
+  <nav class="escenas" aria-label="Escena">
+    <button type="button" data-escena="menu" aria-pressed="true">Menú</button>
+    <button type="button" data-escena="faro-cerro" aria-pressed="false">El Faro</button>
+  </nav>
+  <div class="comparacion">
+    <img id="anterior" src="baseline-desktop-menu.webp" alt="Captura del juego original">
+    <img id="nueva" src="remaster-desktop-menu.webp" alt="Captura del remaster en la misma posición">
+    <div class="linea" aria-hidden="true"></div>
+    <span class="rotulo original">Original</span>
+    <span class="rotulo remaster">Remaster</span>
+  </div>
+  <input aria-label="Mover la división entre el original y el remaster" type="range" min="0" max="100" value="50">
+</main>
+<script>
+  const comparacion = document.querySelector('.comparacion');
+  const control = document.querySelector('input');
+  control.addEventListener('input', () => comparacion.style.setProperty('--corte', control.value + '%'));
+  const botones = [...document.querySelectorAll('[data-escena]')];
+  const anterior = document.getElementById('anterior');
+  const nueva = document.getElementById('nueva');
+  for (const boton of botones) {
+    boton.addEventListener('click', () => {
+      for (const elemento of botones) elemento.setAttribute('aria-pressed', elemento === boton);
+      anterior.src = 'baseline-desktop-' + boton.dataset.escena + '.webp';
+      nueva.src = 'remaster-desktop-' + boton.dataset.escena + '.webp';
+    });
+  }
+</script>
