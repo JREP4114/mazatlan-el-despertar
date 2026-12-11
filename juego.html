@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0813">
-<title>Mazatlán: El Despertar · V3.0.2</title>
+<title>Mazatlán: El Despertar · V3.0.5</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--oro:#ffc46b;--mar:#4ff0e0;--tinta:#fff4e4;--panel:rgba(20,14,34,.86)}
@@ -738,16 +738,28 @@ class Renderizador {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
     return { tex, fbo, w, h };
   }
-  ajustar(forzar) {
-    const gl = this.gl;
+  tamanoPantalla() {
     const dpr = Math.min(window.devicePixelRatio || 1, this.calidad === 'alta' ? 1.5 : 1);
     const esc = this.calidad === 'baja' ? 0.65 : this.calidad === 'media' ? 0.85 : 1;
-    let w = forzar ? forzar.w : Math.max(2, Math.round(this.canvas.clientWidth * dpr * esc));
-    let h = forzar ? forzar.h : Math.max(2, Math.round(this.canvas.clientHeight * dpr * esc));
-    if(!forzar && document.body.classList.contains('tactil')){const cap=this.calidad==='alta'?1600*900:this.calidad==='media'?1280*720:960*540;const k=Math.min(1,Math.sqrt(cap/(w*h)));w=Math.max(2,Math.round(w*k));h=Math.max(2,Math.round(h*k));}
+    let w = Math.max(2, Math.round(this.canvas.clientWidth * dpr * esc));
+    let h = Math.max(2, Math.round(this.canvas.clientHeight * dpr * esc));
+    if (document.body.classList.contains('tactil')) {
+      const cap = this.calidad === 'alta' ? 1600 * 900 : this.calidad === 'media' ? 1280 * 720 : 960 * 540;
+      const k = Math.min(1, Math.sqrt(cap / (w * h)));
+      w = Math.max(2, Math.round(w * k));
+      h = Math.max(2, Math.round(h * k));
+    }
+    return { w, h };
+  }
+  ajustar(forzar) {
+    const gl = this.gl;
+    const { w, h } = forzar || this.tamanoPantalla();
+    if (!forzar) {
+      if (this.canvas.width !== w) this.canvas.width = w;
+      if (this.canvas.height !== h) this.canvas.height = h;
+    }
     if (w === this.ancho && h === this.alto && this.calidadActual === this.calidad) return;
     this.ancho = w; this.alto = h; this.calidadActual = this.calidad;
-    if (!forzar) { this.canvas.width = w; this.canvas.height = h; }
     const tamS = this.calidad === 'alta' ? 2048 : 1024;
     if (tamS !== this.tamSombra) this.crearSombra(tamS);
     for (const o of [this.escena, ...(this.bloom || []).flat()]) if (o) { gl.deleteTexture(o.tex); gl.deleteFramebuffer(o.fbo); }
@@ -775,6 +787,34 @@ class Renderizador {
     const gl = this.gl;
     gl.uniform3fv(u.uCenit, env.cenit); gl.uniform3fv(u.uMedio, env.medio); gl.uniform3fv(u.uHorizonte, env.horizonte);
     gl.uniform3fv(u.uSolDir, env.solDir); gl.uniform3fv(u.uSolDisco, env.solDisco);
+  }
+
+  renderEstereo(f, orientacion) {
+    const pantalla = this.tamanoPantalla();
+    const w = Math.max(2, Math.floor(pantalla.w / 2)), h = pantalla.h;
+    if (this.canvas.width !== w * 2) this.canvas.width = w * 2;
+    if (this.canvas.height !== h) this.canvas.height = h;
+
+    const frente = orientacion?.frente || V3.norm(V3.sub(f.mira, f.ojo));
+    const arriba = orientacion?.arriba || (Math.abs(frente[1]) > 0.999 ? [0, 0, 1] : [0, 1, 0]);
+    const derecha = V3.norm(V3.cross(frente, arriba));
+    const fov = 1.45;
+    const proj = M4.perspective(fov, w / h, 0.1, 900);
+    const escena = { ...f, fov };
+    for (let i = 0; i < 2; i++) {
+      const desplazamiento = (i === 0 ? -1 : 1) * 0.064 / 2;
+      const ojo = f.ojo.map((posicion, eje) => posicion + derecha[eje] * desplazamiento);
+      const mira = ojo.map((posicion, eje) => posicion + frente[eje]);
+      escena.xr = {
+        fbo: null,
+        vp: { x: i * w, y: 0, w, h },
+        proj,
+        vista: M4.lookAt(ojo, mira, arriba),
+        ojo,
+        segundo: i === 1,
+      };
+      this.render(escena);
+    }
   }
 
   render(f) {
@@ -3508,7 +3548,9 @@ const J = {
       fundido: this.fundido, dolor: Math.max(this.dolor, enJuego && j.vida < 30 && j.vida > 0 ? 0.28 + Math.sin(t * 5) * 0.12 : 0),
       brilloUsuario: this.ajustes.brillo, fov: $('lienzo').clientWidth < $('lienzo').clientHeight ? 1.25 : 1.05,
     };
-    if (this.xrActivo) this.renderXR(f); else this.gfx.render(f);
+    if (this.xrActivo) this.renderXR(f);
+    else if (typeof this.recorridoVR === 'function') this.gfx.renderEstereo(f, this.recorridoVR());
+    else this.gfx.render(f);
   },
 
   /* ---------- HUD ---------- */
